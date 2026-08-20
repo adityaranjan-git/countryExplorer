@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Country Explorer</string>
+    <string name="search_hint">Search country by name or code...</string>
+    <string name="clear_search">Clear search</string>
+    <string name="filter_all">All</string>
+    <string name="retry">Retry</string>
+    <string name="no_countries_found">No countries found</string>
+    <string name="try_different_search">Try a different search term or region filter</string>
+    <string name="view_on_maps">View on Google Maps</string>
+    <string name="population">Population</string>
+    <string name="capital">Capital</string>
+    <string name="region">Region</string>
+    <string name="subregion">Subregion</string>
+    <string name="currencies">Currencies</string>
+    <string name="languages">Languages</string>
+    <string name="calling_codes">Calling Codes</string>
+    <string name="border_countries">Border Countries</string>
+    <string name="no_borders">No bordering countries (Island / Isolated nation)</string>
+    <string name="official_name">Official Name</string>
+    <string name="alpha_codes">Alpha Codes</string>
+</resources>

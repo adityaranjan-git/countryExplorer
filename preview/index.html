@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Country Explorer - Jetpack Compose Interactive Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="light-mode">
+  <div class="app-layout">
+    <!-- Device Frame Wrapper -->
+    <div class="device-container">
+      <div class="phone-frame">
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <span class="time" id="status-time">09:41</span>
+          <div class="notch"></div>
+          <div class="status-icons">
+            <i class="fa-solid fa-signal"></i>
+            <i class="fa-solid fa-wifi"></i>
+            <i class="fa-solid fa-battery-full"></i>
+          </div>
+        </div>
+
+        <!-- Android App Header -->
+        <header class="app-bar" id="app-bar">
+          <div class="app-bar-content" id="header-home">
+            <div class="app-brand">
+              <div class="brand-icon">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+              <div class="brand-text">
+                <h1>Country Explorer</h1>
+                <span class="country-counter" id="country-counter">Loading...</span>
+              </div>
+            </div>
+            <div class="app-bar-actions">
+              <button class="icon-btn" id="toggle-view-btn" title="Toggle Grid/List View">
+                <i class="fa-solid fa-list" id="view-icon"></i>
+              </button>
+              <button class="icon-btn" id="toggle-theme-btn" title="Toggle Dark/Light Mode">
+                <i class="fa-solid fa-moon" id="theme-icon"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="app-bar-content detail-header hidden" id="header-detail">
+            <button class="icon-btn" id="back-btn" title="Back to list">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <h2 id="detail-header-title">Country Details</h2>
+            <div style="width: 40px;"></div>
+          </div>
+        </header>
+
+        <!-- Main Screen Container -->
+        <main class="content-area">
+          <!-- HOME SCREEN -->
+          <section class="screen" id="home-screen">
+            <!-- Search Bar -->
+            <div class="search-container">
+              <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search by name, code (CA, US), or capital..." autocomplete="off">
+                <button class="clear-btn hidden" id="clear-search-btn">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Region Filter Chips -->
+            <div class="region-chips-container">
+              <div class="region-chips" id="region-chips">
+                <button class="chip active" data-region="ALL">
+                  <i class="fa-solid fa-earth-americas"></i> All Regions
+                </button>
+                <button class="chip" data-region="Africa">Africa</button>
+                <button class="chip" data-region="Americas">Americas</button>
+                <button class="chip" data-region="Asia">Asia</button>
+                <button class="chip" data-region="Europe">Europe</button>
+                <button class="chip" data-region="Oceania">Oceania</button>
+              </div>
+            </div>
+
+            <!-- Countries List/Grid Container -->
+            <div class="countries-viewport">
+              <div class="loading-state" id="loading-state">
+                <div class="spinner"></div>
+                <p>Loading world nations...</p>
+              </div>
+
+              <div class="error-state hidden" id="error-state">
+                <div class="error-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                <h3>Failed to load countries</h3>
+                <p id="error-message">Unable to connect to the network.</p>
+                <button class="btn-primary" id="retry-btn">
+                  <i class="fa-solid fa-rotate-right"></i> Try Again
+                </button>
+              </div>
+
+              <div class="empty-state hidden" id="empty-state">
+                <div class="empty-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <h3>No countries found</h3>
+                <p>Try adjusting your search query or region filter.</p>
+              </div>
+
+              <div class="countries-grid" id="countries-container">
+                <!-- Injected via JavaScript -->
+              </div>
+            </div>
+          </section>
+
+          <!-- DETAIL SCREEN -->
+          <section class="screen hidden" id="detail-screen">
+            <div class="detail-scroll" id="detail-content">
+              <!-- Injected via JavaScript -->
+            </div>
+          </section>
+        </main>
+
+        <!-- Android Navigation Bar Indicator -->
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
